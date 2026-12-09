@@ -1,0 +1,264 @@
+{
+  "random_state_label": "ACE080BCT068",
+  "numeric_seed": 1771638213,
+  "device": "cpu",
+  "data": {
+    "raw_pairs": 2824,
+    "excluded_or_duplicate_pairs": 10,
+    "retained_pairs": 2814,
+    "train": 2251,
+    "validation": 281,
+    "test": 282,
+    "source_vocab": 1928,
+    "target_vocab": 2773
+  },
+  "arguments": {
+    "models": [
+      "rnn",
+      "seq2seq",
+      "additive",
+      "multiplicative"
+    ],
+    "epochs": 30,
+    "batch_size": 64,
+    "embedding": 128,
+    "hidden": 256,
+    "dropout": 0.2,
+    "lr": 0.001,
+    "max_tokens": 20,
+    "max_decode": 22,
+    "patience": 6,
+    "quick": false,
+    "report_only": false
+  },
+  "models": {
+    "rnn": {
+      "best_validation_bleu": 1.38,
+      "epochs_completed": 13,
+      "test": {
+        "bleu": 0.46,
+        "chrfpp": 8.29,
+        "exact_match_pct": 0.0,
+        "mean_hypothesis_tokens": 6.0,
+        "length_bins": {
+          "1-4": 0.73,
+          "5-8": 0.62,
+          "9+": 0.65
+        },
+        "examples": [
+          {
+            "source": "I have heard nothing from him yet .",
+            "reference": "मैले अहिलेसम्म उहाँबाट केही पनि सुनेको छैन ।",
+            "hypothesis": "म धेरै भोक लागेको छ ।"
+          },
+          {
+            "source": "Tom said that he had a lot of money .",
+            "reference": "टमले भने कि उनीसँग धेरै पैसा छ ।",
+            "hypothesis": "म धेरै भोक लागेको छ ।"
+          },
+          {
+            "source": "Phoenix is the capital of Arizona .",
+            "reference": "फिनिक्स एरिजोना को राजधानी हो ।",
+            "hypothesis": "म धेरै भोक लागेको छ ।"
+          },
+          {
+            "source": "I knew that Tom was in his room reading .",
+            "reference": "मलाई थाहा थियो कि टम आफ्नो कोठामा पढिरहेको थियो ।",
+            "hypothesis": "म धेरै भोक लागेको छ ।"
+          },
+          {
+            "source": "Tom isn ' t here . Do you know where he is ?",
+            "reference": "टम यहाँ छैन । ऊ कहाँ छ थाहा छ ?",
+            "hypothesis": "म धेरै भोक लागेको छ ।"
+          },
+          {
+            "source": "It ' s colder today than yesterday .",
+            "reference": "हिजो भन्दा आज चिसो बढेको छ ।",
+            "hypothesis": "म धेरै भोक लागेको छ ।"
+          },
+          {
+            "source": "I danced all night long .",
+            "reference": "म रातभरि नाचिरहेँ ।",
+            "hypothesis": "म धेरै भोक लागेको छ ।"
+          },
+          {
+            "source": "Tom is a very charismatic man .",
+            "reference": "टम एक धेरै आकर्षक मानिस हो ।",
+            "hypothesis": "म धेरै भोक लागेको छ ।"
+          }
+        ]
+      }
+    },
+    "seq2seq": {
+      "best_validation_bleu": 8.9,
+      "epochs_completed": 30,
+      "test": {
+        "bleu": 9.79,
+        "chrfpp": 23.88,
+        "exact_match_pct": 1.42,
+        "mean_hypothesis_tokens": 5.82,
+        "length_bins": {
+          "1-4": 16.64,
+          "5-8": 9.58,
+          "9+": 9.14
+        },
+        "examples": [
+          {
+            "source": "I have heard nothing from him yet .",
+            "reference": "मैले अहिलेसम्म उहाँबाट केही पनि सुनेको छैन ।",
+            "hypothesis": "मैले एउटा एउटा किताब किनें फेला पारे ।"
+          },
+          {
+            "source": "Tom said that he had a lot of money .",
+            "reference": "टमले भने कि उनीसँग धेरै पैसा छ ।",
+            "hypothesis": "टमले भने कि उनले त्यो गर्न ।"
+          },
+          {
+            "source": "Phoenix is the capital of Arizona .",
+            "reference": "फिनिक्स एरिजोना को राजधानी हो ।",
+            "hypothesis": "कीभ युक्रेनको राजधानी हो ।"
+          },
+          {
+            "source": "I knew that Tom was in his room reading .",
+            "reference": "मलाई थाहा थियो कि टम आफ्नो कोठामा पढिरहेको थियो ।",
+            "hypothesis": "मलाई लाग्छ कि टम उचाइबाट थियो ।"
+          },
+          {
+            "source": "Tom isn ' t here . Do you know where he is ?",
+            "reference": "टम यहाँ छैन । ऊ कहाँ छ थाहा छ ?",
+            "hypothesis": "टम यहाँ वरिपरिबाट , हैन ?"
+          },
+          {
+            "source": "It ' s colder today than yesterday .",
+            "reference": "हिजो भन्दा आज चिसो बढेको छ ।",
+            "hypothesis": "त्यहाँ दुर्घटना भएको छ । ।"
+          },
+          {
+            "source": "I danced all night long .",
+            "reference": "म रातभरि नाचिरहेँ ।",
+            "hypothesis": "कृपया यसलाई दोहोर्याउनुहोस् । ।"
+          },
+          {
+            "source": "Tom is a very charismatic man .",
+            "reference": "टम एक धेरै आकर्षक मानिस हो ।",
+            "hypothesis": "टम धेरै धेरै धनी छ ।"
+          }
+        ]
+      }
+    },
+    "additive": {
+      "best_validation_bleu": 15.72,
+      "epochs_completed": 30,
+      "test": {
+        "bleu": 20.52,
+        "chrfpp": 33.32,
+        "exact_match_pct": 5.67,
+        "mean_hypothesis_tokens": 5.83,
+        "length_bins": {
+          "1-4": 20.38,
+          "5-8": 19.37,
+          "9+": 21.26
+        },
+        "examples": [
+          {
+            "source": "I have heard nothing from him yet .",
+            "reference": "मैले अहिलेसम्म उहाँबाट केही पनि सुनेको छैन ।",
+            "hypothesis": "मैले उसलाई केही गरेको छैन ।"
+          },
+          {
+            "source": "Tom said that he had a lot of money .",
+            "reference": "टमले भने कि उनीसँग धेरै पैसा छ ।",
+            "hypothesis": "टमले सधैं धेरै पैसा थियो ।"
+          },
+          {
+            "source": "Phoenix is the capital of Arizona .",
+            "reference": "फिनिक्स एरिजोना को राजधानी हो ।",
+            "hypothesis": "लन्डन इङ्गल्याण्ड को राजधानी हो ।"
+          },
+          {
+            "source": "I knew that Tom was in his room reading .",
+            "reference": "मलाई थाहा थियो कि टम आफ्नो कोठामा पढिरहेको थियो ।",
+            "hypothesis": "मलाई थाहा थियो कि टम उचाइबाट थियो ।"
+          },
+          {
+            "source": "Tom isn ' t here . Do you know where he is ?",
+            "reference": "टम यहाँ छैन । ऊ कहाँ छ थाहा छ ?",
+            "hypothesis": "तपाईंले थाहा छ कि टम कहाँ छ ?"
+          },
+          {
+            "source": "It ' s colder today than yesterday .",
+            "reference": "हिजो भन्दा आज चिसो बढेको छ ।",
+            "hypothesis": "आज मेरो लागि धेरै रमाइलो हुन्छ ।"
+          },
+          {
+            "source": "I danced all night long .",
+            "reference": "म रातभरि नाचिरहेँ ।",
+            "hypothesis": "मैले हिजो उनलाई भेटे ।"
+          },
+          {
+            "source": "Tom is a very charismatic man .",
+            "reference": "टम एक धेरै आकर्षक मानिस हो ।",
+            "hypothesis": "टम धेरै प्रतिभाशाली युवा निर्देशक हुन् ।"
+          }
+        ]
+      }
+    },
+    "multiplicative": {
+      "best_validation_bleu": 12.77,
+      "epochs_completed": 30,
+      "test": {
+        "bleu": 17.28,
+        "chrfpp": 30.38,
+        "exact_match_pct": 3.19,
+        "mean_hypothesis_tokens": 5.81,
+        "length_bins": {
+          "1-4": 23.25,
+          "5-8": 15.66,
+          "9+": 17.89
+        },
+        "examples": [
+          {
+            "source": "I have heard nothing from him yet .",
+            "reference": "मैले अहिलेसम्म उहाँबाट केही पनि सुनेको छैन ।",
+            "hypothesis": "मैले उसलाई भन्नु पर्छ ।"
+          },
+          {
+            "source": "Tom said that he had a lot of money .",
+            "reference": "टमले भने कि उनीसँग धेरै पैसा छ ।",
+            "hypothesis": "टमले भने कि उनी त्यो गर्न ।"
+          },
+          {
+            "source": "Phoenix is the capital of Arizona .",
+            "reference": "फिनिक्स एरिजोना को राजधानी हो ।",
+            "hypothesis": "मेरो जापानको राजधानी हो ।"
+          },
+          {
+            "source": "I knew that Tom was in his room reading .",
+            "reference": "मलाई थाहा थियो कि टम आफ्नो कोठामा पढिरहेको थियो ।",
+            "hypothesis": "म टम कि टम उचाइबाट डराउँछन् ।"
+          },
+          {
+            "source": "Tom isn ' t here . Do you know where he is ?",
+            "reference": "टम यहाँ छैन । ऊ कहाँ छ थाहा छ ?",
+            "hypothesis": "टम ईर्ष्यालु कि ऊ जान्छ छ ?"
+          },
+          {
+            "source": "It ' s colder today than yesterday .",
+            "reference": "हिजो भन्दा आज चिसो बढेको छ ।",
+            "hypothesis": "यो समस्या निम्त्याइरहेको छ ।"
+          },
+          {
+            "source": "I danced all night long .",
+            "reference": "म रातभरि नाचिरहेँ ।",
+            "hypothesis": "म सबै पढ्छु ।"
+          },
+          {
+            "source": "Tom is a very charismatic man .",
+            "reference": "टम एक धेरै आकर्षक मानिस हो ।",
+            "hypothesis": "टम धेरै भोकाएको युवा निर्देशक हुन् ।"
+          }
+        ]
+      }
+    }
+  }
+}
